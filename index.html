@@ -32,15 +32,14 @@
   <body>
     <!-- Navbar -->
     <nav>
-      a href="index.html
-        <h1>Vaughn Alston</h1>
-        <ul class="navigation">
+      <a href="index.html"><h1>Vaughn Alston</h1></a>
+        <ul class="navigation" id="navigation">
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#skills" class="nav-link">Skills</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
-        <button class="burger-menu" id="burger-menu">
+        <button class="burger-menu" id="burger-menu" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false">
           <ion-icon class="bars" name="menu-outline"></ion-icon>
         </button>
   </nav>
@@ -128,14 +127,7 @@
   <!-- This will represent the container that holds all the boxes of my experience -->
   <div class="experience-container" id = "Work-Container" >
 
-<!--  These will be my individual boxes that hold each experience  -->
-        <div class="expbox" id = "xp1">  </div>
-        <div class="expbox" id = "xp1"> </div>
-        <div class="expbox" id = "xp1">  </div>
-        <div class="expbox" id = "xp1">  </div>
-
-    
-
+<!-- Cards are generated from assets/js/experience.js. -->
     </div>
   
 
@@ -157,7 +149,7 @@
       <div class="skills ">
     <!-- I want it above the skills  -->
      <h2>
-    <button class=" button1", onclick = "removelastCard();"> Remove a project</button>
+    <button class="button1" onclick = "removelastCard();"> Remove a project</button>
   </h2>
 
   </div>

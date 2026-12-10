@@ -49,11 +49,6 @@ body {
 
 }
 
-section {
-  /* max-width: 1100px;
-  margin: auto; */
-}
-
 /* CSS Resets end */
 
 /* Navbar */
@@ -107,7 +102,7 @@ nav ul li {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6.5rem;
+  gap: clamp(1rem, 5vw, 6.5rem);
   max-width: 68.75rem;
   margin: auto;
 }
@@ -124,7 +119,7 @@ object-fit: cover; */
 
 width: 260px;   /* increased from 200 */
   height: 260px;
-  border-radius: 50%;
+  border-radius: 0;
   object-fit: cover;
 
   /* box-shadow: 0px 2px 15px 2px var(--primary-shadow); */
@@ -146,122 +141,78 @@ width: 260px;   /* increased from 200 */
 
 
 
-.expbox{
+.experience-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: 1.5rem auto;
+  display: grid;
+  gap: 1.25rem;
+}
 
+.expbox {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: white;
+  text-align: left;
+  background: linear-gradient(135deg, rgba(75, 37, 37, 0.1), rgba(225, 225, 225, 0));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(225, 225, 225, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  overflow-wrap: anywhere;
+}
+
+.exp-header {
   display: flex;
-  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.exp-title {
+  flex: 1 1 16rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: white;
+}
+
+.exp-date {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.exp-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 28%);
   align-items: center;
-  gap: 16px;
- 
-   /* This keeps the box wide but responsive instead of fixed 1000px */
-   width: min(1250px, 97vw);
- 
-   height: auto; /*allows the box to dynamically grow taller or shorter to fit data */
- 
-   /* This centers the boxes instead of pushing them left */
-   margin: 10px auto;
- 
-   /* Use standard color instead of -webkit-text-fill-color */
-   color: white;
- 
-   text-align: left;
- 
-   /* This line prevents cramping */
-   padding: 16px;
-   overflow: hidden;
- 
-  /* this makes my text glass */ 
-   background: linear-gradient(135deg, rgba(75, 37, 37, 0.1), rgba(225,225,225, 0));
-   backdrop-filter: blur(10px);
-   -webkit-backdrop-filter: blur(10px);
-   border-radius: 20px;
-   border: 1px solid rgba(225,225,225, 0.18);
-   box-shadow:  0 8px 32px 0 rgba(0, 0, 0, 0.37);
- }
+  gap: clamp(1rem, 3vw, 2rem);
+}
 
+.exp-descrip {
+  min-width: 0;
+  line-height: 1.7;
+}
 
-  /* This will represent  a container the artwork for the title and date of the experience **/
-  .exp-header{
+ul.exp-descrip {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
 
-    display: flex; 
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-    color: rgb(236, 231, 231);
-  }
+.exp-descrip li + li {
+  margin-top: 0.65rem;
+}
 
-  /* This will represent the description of the boxes */
-
-
-
-
-  /* This will represent the image size and style */
-
-  .experience-picture {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-end;  /* pushes image to the right */
-    width: 100%;                /* spans full width of expbox */
-    height: 100px;  
-  }
-  
-
-
-  .experience-picture img {
-    width: 200px;
-    height: auto;
-    border-radius: 50%;         /* circle on the image itself */
-    object-fit: cover;
-  }
-
-
-  .exp-title {
-
-    font-size: 1.1rem;
-    font-weight: bold;
-    color: white;
-  }
-
-  .exp-date {
-  
-     font-size: 0.74rem;    /* smaller date */
-     color: rgba(255,255,255,0.6); 
-  }
-
-  /* I utilize the flex and row direction to display the description and image horizontally and one after the other */
-  .exp-body {
-
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 20px;
-    width: 1250px;
-  }
-
-  .exp-decrip{
-
- 
-    line-height: 1.6;
-    text-align: left;
-    
-  }
-
-  .experience-picture img {
-    width: 25%;
-    height: auto;
-    border-radius: 8px;
-    object-fit: cover;
-    flex-shrink: 0;
-  }
-
-
-
-
-
-
-
-
-
+.experience-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 8px;
+}
 
   /* Here I will put in Css for my second page */
   .webpage-2-nav{
@@ -391,70 +342,68 @@ width: 260px;   /* increased from 200 */
 /* Projects section */
 .projects {
   background-color: var(--bg-color);
-  padding: 32px 0;
+  padding: 2rem clamp(1rem, 5vw, 6rem);
   margin-top: 2rem;
+  scroll-margin-top: 6rem;
 }
 
 .project-pic {
-  width: 65%;
-  height: 60%;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  margin-bottom: 1rem;
 }
-
 
 .project-container:hover {
-
-
-background-color: #f3f3f4;
-
+  background-color: #f3f3f4;
 }
 
-
-
-
 .projects-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
+  max-width: 1250px;
+  margin: 0 auto;
 }
 
 .projects-title {
   text-align: center;
-  margin-bottom: 1rem;
+  color: white;
+  margin-bottom: 1.5rem;
 }
 
 .project-container {
+  width: 100%;
+  max-width: 30rem;
+  justify-self: center;
+  min-width: 0;
   text-align: center;
-  width: 21.875rem;
-  padding: 1rem;
+  color: #111;
+  overflow-wrap: anywhere;
 }
 
-.project-container p {
-  padding: 0.4rem;
-}
-
-.project-title {
-  margin-bottom: var(--bottom-margin);
-}
-
+.project-title,
 .project-details {
-  margin-bottom: var(--bottom-margin);
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
 }
 
 .project-link {
-
-color: black;
-display: flex;
-align-items: row;
-justify-content: center;
-
-
-
+  color: #4930b0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem;
+  text-decoration: underline;
 }
 
-
-
-
-
+.project-link:focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 3px;
+}
 
 /* Projects section ends */
 
@@ -593,7 +542,7 @@ footer {
   border-radius: 11px;
   box-shadow: 0 3px 10px var(--primary-shadow);
   padding: 20px;
-  margin: 10px;
+  margin: 0;
 }
 
 /* Media queries for responsiveness */
@@ -609,8 +558,8 @@ footer {
     left: 10%;
     width: 80%;
     text-align: center;
-    transform: translateX(120%);
-    transition: transform 0.5s ease-in;
+    visibility: hidden;
+    pointer-events: none;
   }
 
   nav ul li {
@@ -622,14 +571,16 @@ footer {
   }
 
   nav ul.show {
-    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .hero {
     margin-top: 3rem;
     display: flex;
-    flex-direction: row;
-    gap: 5px;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0 1rem;
   }
 
 
@@ -648,19 +599,19 @@ footer {
 
 
   .hero img {
-    height: 60%;
-    width: 50%;
+    height: auto;
+    width: min(260px, 100%);
   }
 
   .bio {
     margin-top: 1rem;
-    width: 20.5rem;
+    width: min(100%, 32rem);
     color :white;
   }
 
   .more-about {
     margin-top: 2rem;
-    padding: 1rem 3.5rem;
+    padding: 1rem;
   }
 
   .more-about h2 {
@@ -676,12 +627,22 @@ footer {
     height: 5.25rem;
   }
 
-  .projects-container {
-    flex-direction: column;
+  .exp-body {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .project-container {
-    width: 20.875rem;
+  .experience-picture {
+    max-width: 400px;
+    justify-self: center;
+  }
+
+  .more-about .exp-descrip {
+    text-align: left;
+    padding: 0;
+  }
+
+  .more-about ul.exp-descrip {
+    padding-left: 1.25rem;
   }
 
   .contact-form-container {
@@ -690,26 +651,8 @@ footer {
 }
 
 @media screen and (max-width: 420px) {
-  .hero img {
-    height: 25%;
-    width: 15%;
-  }
-
-  .bio {
-    width: 18.3rem;
-  }
-
-  .project-container {
-    width: 17.875rem;
-  }
 
   .contact-form-container {
     max-width: 17.75rem;
   }
-    /* This stacks experience content vertically on small screens */
-    .expbox{
-      flex-direction: column;
-      align-items: flex-start;
-      width: 92vw;
-    }
-  }
+}
