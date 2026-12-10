@@ -39,7 +39,7 @@ function removelastCard(){
 const art = document.getElementById("Work-Container"); // point to the container
 
 
- art.lastElementChild.remove(); // This iwll remove one of the elements in the Array Dynamically
+ art.lastElementChild?.remove(); // Remove the last card if one exists.
 
 }
 
@@ -48,13 +48,15 @@ const art = document.getElementById("Work-Container"); // point to the container
 
 function displayExperience(data) {
 
-  // This will act like a pointer for the boxes I want to fill
-  const boxes = document.querySelectorAll(".expbox");
+  // Create the cards inside the experience container.
+  const container = document.getElementById("Work-Container");
+  container.innerHTML = "";
 
-  data.forEach((exp, index)  => 
+  data.forEach((exp)  => 
     {
-      if(boxes[index]) {
-      boxes[index].innerHTML = 
+      const box = document.createElement("div");
+      box.className = "expbox";
+      box.innerHTML = 
       `
     <div class= "exp-header">
 <!-- Im creating a div class so I can manipulate both the title and date on the same line in CSS -->
@@ -63,8 +65,8 @@ function displayExperience(data) {
       
       <p class = "exp-date">  ${exp.date}</p>
 
-      <img scr="${exp.companylogo}" alt = ${exp.title}" loading="lazy"
-        class="company-logo"/>
+      ${exp.companylogo ? `<img src="${exp.companylogo}" alt="${exp.title}" loading="lazy"
+        class="company-logo"/>` : ""}
 
 
    </div>
@@ -79,7 +81,7 @@ function displayExperience(data) {
 
 <ul class="exp-descrip"> 
 
-${exp.description.map(item => `<li>${item}</li>`).join("")}
+${(Array.isArray(exp.description) ? exp.description : [exp.description]).map(item => `<li>${item}</li>`).join("")}
 
 </ul> 
       <img src="${exp.image}" alt="${exp.title}" loading="lazy"
@@ -87,9 +89,8 @@ ${exp.description.map(item => `<li>${item}</li>`).join("")}
 
 
 </div>
-</div>
       `;
-    }
+      container.appendChild(box);
 });
 
 
